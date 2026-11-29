@@ -14,7 +14,13 @@ local qs_binds = {
         end
     end,
     ["SUPER + F11"] = hl.dsp.window.fullscreen_state({ internal = 3, client = 3, action = "toggle" }),
-    [{ "SUPER + mouse:274", "SUPER + W" }] = hl.dsp.window.close()
+    [{ "SUPER + mouse:274", "SUPER + W" }] = hl.dsp.window.close(),
+    ["SUPER + SHIFT + P"] = function()
+        local w = hl.get_active_window()
+        if not w then return end
+        if not w.floating or w.pinned then hl.dispatch(hl.dsp.window.float()) end
+        hl.dispatch(hl.dsp.window.pin())
+    end
 }
 
 for _, d in ipairs({ "right", "left", "up", "down" }) do
