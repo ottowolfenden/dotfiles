@@ -31,5 +31,6 @@ hl.config({
         disable_hyprland_logo = true,
         focus_on_activate = true
     },
-    plugin = { darkwindow = { load_shaders = "invert" } }
+    plugin = { darkwindow = { load_shaders = "invert" } },
+    xwayland = { force_zero_scaling = true, use_nearest_neighbor = false }
 })
