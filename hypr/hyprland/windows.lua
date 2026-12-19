@@ -78,13 +78,16 @@ hl.on("window.open", function(w)
             hl.dispatch(hl.dsp.focus({ window = w }))
         end
         if w.class == "anki" then
-            hl.dispatch(hl.dsp.window.fullscreen_state({
-                internal = 0,
-                client = 1,
-                action = "set",
-                window = w
-            }))
-            hl.timer(function() h.press_key(nil, "F11") end, { timeout = 700, type = "oneshot" })
+            if w.title:sub(- #" - Anki") == " - Anki" then
+                hl.dispatch(hl.dsp.window.fullscreen_state({
+                    internal = 0,
+                    client = 1,
+                    action = "set",
+                    window = w
+                }))
+                hl.timer(function() h.press_key(nil, "F11") end, { timeout = 700, type = "oneshot" })
+            end
+            return
         end
         if
             not h.arr_includes(no_fullscreen_classes, w.class) and
