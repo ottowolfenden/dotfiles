@@ -7,6 +7,7 @@ hl.config({
 })
 
 hl.on("window.open", function(w)
+    if not w then return end
     local scr_width = hl.get_active_monitor().mode.width
     if
         hl.get_cursor_pos().x < hl.get_config("master.mfact") * scr_width
