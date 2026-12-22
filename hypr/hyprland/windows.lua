@@ -15,6 +15,13 @@ local qs_binds = {
     end,
     ["SUPER + F11"] = hl.dsp.window.fullscreen_state({ internal = 3, client = 3, action = "toggle" }),
     [{ "SUPER + mouse:274", "SUPER + W" }] = hl.dsp.window.close(),
+    ["SUPER + SHIFT + CTRL + W"] = function()
+        local a_w = hl.get_active_workspace()
+        if not a_w then return end
+        for _, w in ipairs(hl.get_workspace_windows(a_w)) do
+            hl.dispatch(hl.dsp.window.close({ window = w }))
+        end
+    end,
     ["SUPER + SHIFT + P"] = function()
         local w = hl.get_active_window()
         if not w then return end
