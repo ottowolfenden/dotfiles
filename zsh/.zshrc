@@ -75,3 +75,15 @@ yt-playlist-download() {
 }
 
 node-with() { node -i -e "Object.assign(globalThis, require('./$1'))"; }
+
+cd() {
+    [[ $# -eq 0 || $# -gt 1 || "$1" == -* || "$1" == +* ]] && {
+        builtin cd "$@"
+        return $?
+    }
+    [[ $# -eq 1 && ! -d "$1" ]] && {
+        printf 'creating "%s"\n' "$1"
+        mkdir -p -- "$1" || return 1
+    }
+    builtin cd "$@"
+}
