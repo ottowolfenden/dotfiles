@@ -14,6 +14,7 @@ end)
 
 h.binds({
     ["SUPER + B"] = qs.exec_cmd("helium-browser"),
+    ["SUPER + SHIFT + B"] = qs.exec_cmd("helium-browser --incognito"),
     ["SUPER + C"] = qs.exec_cmd("code"),
     ["SUPER + V"] = hl.dsp.exec_cmd("pkill clipse || kitty --class clipse -e clipse", { float = true }),
     [{ "SUPER + equal", "XF86Calculator" }] = qs.exec_cmd("kitty qalc", { float = true }),
