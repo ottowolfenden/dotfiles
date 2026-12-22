@@ -18,6 +18,6 @@ hl.on("window.open", function(w)
 end)
 
 h.binds({
-    ["SUPER + comma"] = hl.dsp.layout("rollprev"),
-    ["SUPER + period"] = hl.dsp.layout("rollnext")
+    ["SUPER + comma"] = { hl.dsp.layout("rollprev"), { repeating = true } },
+    ["SUPER + period"] = { hl.dsp.layout("rollnext"), { repeating = true } }
 })
