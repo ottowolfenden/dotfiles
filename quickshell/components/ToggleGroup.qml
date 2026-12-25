@@ -95,7 +95,7 @@ Rectangle {
         ShortTrans on x {}
 
         Icon {
-            iconName: root.icons[root.activeIndex] ?? ""
+            iconName: "fill:" + root.icons[root.activeIndex] ?? ""
             anchors.fill: parent
             colour: ColoursConf.invfg
         }
