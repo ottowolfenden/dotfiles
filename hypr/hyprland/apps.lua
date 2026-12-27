@@ -21,7 +21,7 @@ h.binds({
     ["SUPER + SHIFT + C"] = hl.dsp.exec_cmd("hyprpicker -a"),
     ["SUPER + T"] = qs.exec_cmd("thunar"),
     ["CTRL + SHIFT + escape"] = qs.exec_cmd("kitty --class btop -e btop"),
-    ["SUPER + Q"] = function()
+    ["SUPER + Q"] = { function()
         local w = hl.get_active_window()
         if w and w.class == "com.microsoft.VSCode" then
             if qs.is_cursor_in_qs() then
@@ -31,5 +31,5 @@ h.binds({
         else
             hl.dispatch(qs.exec_cmd("kitty"))
         end
-    end
+    end, { repeating = true } }
 })
