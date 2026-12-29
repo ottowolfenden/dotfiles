@@ -50,6 +50,7 @@ _suggest-after-tab() {
 zle -N _suggest-after-tab
 
 bindkey ^I _suggest-after-tab
+bindkey -s '^D' '^P^M'
 
 [ -f "/home/otto/.ghcup/env" ] && . "/home/otto/.ghcup/env"
 
