@@ -23,9 +23,10 @@ bindkey '^L' clearscreen
 
 zle_highlight+=(paste:none)
 
-alias tetris=tetriscurses
+alias tetris="tetriscurses"
 alias suspend="systemctl suspend"
 alias qs="clear; qs |& grep -v 'quickshell.bluetooth.device'"
+alias npx="npx --silent"
 
 export MANPATH=/home/otto/.local/share/man:$MANPATH
 export PATH=/home/otto/.local/bin:$PATH
